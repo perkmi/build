@@ -1,35 +1,28 @@
---- a/arch/arm/boot/dts/allwinner/sun7i-a20-olinuxino-lime2-emmc.dts
-+++ b/arch/arm/boot/dts/allwinner/sun7i-a20-olinuxino-lime2-emmc.dts
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: (GPL-2.0+ OR MIT)
- #include "sun7i-a20-olinuxino-lime2.dts"
-+#include <dt-bindings/gpio/gpio.h>
- 
- / {
- 	model = "Olimex A20-OLinuXino-LIME2-eMMC";
-@@ -20,3 +21,49 @@
- 	status = "okay";
- 	non-removable;
+--- a/arch/arm/boot/dts/allwinner/sun7i-a20-olinuxino-lime2-emmc.dts	2026-12-04 01:00:59.326762048 -0600
++++ b/arch/arm/boot/dts/allwinner/sun7i-a20-olinuxino-lime2-emmc.dts	2026-12-04 01:00:59.327462089 -0600
+@@ -67,3 +67,48 @@
+ 		broken-hpi;
+ 	};
  };
 +
 +/ {
 +	panel: panel {
 +		compatible = "panel-lvds";
-+		width-mm = <410>;
-+		height-mm = <230>;
-+		data-mapping = "jeida-18";
++		width-mm = <305>;
++		height-mm = <229>;
++		data-mapping = "vesa-24";
 +		status = "okay";
 +
 +		panel-timing {
-+			clock-frequency = <70000000>;
-+			hactive = <1366>;
++			clock-frequency = <65000000>;
++			hactive = <1024>;
 +			hsync-len = <1>;
-+			hfront-porch = <20>;
-+			hback-porch = <53>;
++			hfront-porch = <10>;
++			hback-porch = <310>;
 +			vactive = <768>;
 +			vsync-len = <1>;
-+			vfront-porch = <17>;
-+			vback-porch = <22>;
++			vfront-porch = <8>;
++			vback-porch = <30>;
 +		};
 +
 +		port {
@@ -46,7 +39,7 @@
 +
 +&tcon0 {
 +	pinctrl-names = "default";
-+	pinctrl-0 = <&lvds0_pins>;
++	pinctrl-0 = <&lcd_lvds0_pins>;
 +	status = "okay";
 +};
 +

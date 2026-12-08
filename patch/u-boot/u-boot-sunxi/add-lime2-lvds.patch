@@ -7,8 +7,15 @@
 +CONFIG_VIDEO=y
 +CONFIG_VIDEO_SUNXI=y
 +CONFIG_VIDEO_LCD_PANEL_LVDS=y
-+CONFIG_VIDEO_LCD_MODE="x:1366,y:768,depth:18,pclk_khz:70000,le:53,ri:20,up:22,lo:17,hs:1,vs:1,sync:3,vmode:0"
++CONFIG_VIDEO_LCD_MODE="x:1024,y:768,depth:24,pclk_khz:65000,le:310,ri:10,up:30,lo:8,hs:0,vs:0,sync:3,vmode:0"
 +CONFIG_VIDEO_LCD_DCLK_PHASE=0
-+CONFIG_VIDEO_LCD_POWER="PH7"
++CONFIG_VIDEO_LCD_POWER="PH8"
 +CONFIG_VIDEO_LCD_BL_PWM="PB2"
-+CONFIG_VIDEO_LCD_BL_EN=""
++CONFIG_VIDEO_LCD_BL_EN="PH7"
+
+# W15A (Samsung LTA150XH-L06) numbers baked in.
+#  - depth:24 (VESA/NS 24-bit, verified best colors; "3-lane 18-bit only" was an early misdiagnosis)
+#  - vt=1612 in the fex is the doubled register value => 806 lines;
+#    up=30 + lo=8 + vs=0 = 38 blanking lines (806 - 768 = 38)
+#  - le:310 + ri:10 + hs:0 = 320 blanking px (ht 1344 - 1024 = 320)
+#  - PH8 = panel logic VDD, PH7 = CCFL inverter enable, PB2 = PWM0 dimming
